@@ -30,6 +30,7 @@
   nav a.factsheet:hover{color:var(--accent-bright)}
   nav a.factsheet::after{display:none}
   nav a.factsheet svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  nav a.factsheet.inactive{color:var(--muted);opacity:.5;pointer-events:none;cursor:default}
 
   main{width:100%}
   .sec{position:relative;width:100%;scroll-snap-align:start;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
@@ -135,6 +136,10 @@ const PLAY_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" 
 
 const nav = document.getElementById("nav");
 NAV.forEach(n=>{ const a=document.createElement("a"); a.href="#"; a.textContent=n.label; a.dataset.i=n.i; a.addEventListener("click",e=>{e.preventDefault(); n.intro?scrollToIntroPortfolio():scrollToIndex(n.i);}); nav.appendChild(a); });
+/* Fact Sheet Submission — inactive placeholder until the final PDF is provided */
+const fsLink=document.createElement("a"); fsLink.className="factsheet inactive"; fsLink.setAttribute("aria-disabled","true"); fsLink.title="Coming soon";
+fsLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>Fact Sheet Submission';
+nav.appendChild(fsLink);
 
 const main = document.getElementById("main");
 
