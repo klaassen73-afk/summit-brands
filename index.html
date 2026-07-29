@@ -213,6 +213,24 @@ chSec.innerHTML=`
   </div>`;
 main.appendChild(chSec); contentSecs.push({i:17,el:chSec});
 
+/* ---- Case Study videos (after the Case Histories divider) ---- */
+const CASE=[
+  {t:"WeatherTech — Media Case Study", img:"cs-wt.png", src:"video-cs-wt.mp4"},
+  {t:"MetroVac — Case Study", img:"cs-mv.png", src:"video-cs-mv.mp4"},
+  {t:"Skydeck — Case Study", img:"cs-sky.png", src:"video-cs-sky.mp4"},
+];
+CASE.forEach((s,k)=>{
+  const sec=document.createElement("section"); sec.className="sec"; sec.id="sec-cs"+(k+1);
+  const box=document.createElement("div"); box.className="vsec";
+  const poster=document.createElement("img"); poster.className="poster"; poster.loading="lazy"; poster.src=imgSrc(s.img); poster.alt=s.t;
+  box.appendChild(poster);
+  const pb=document.createElement("button"); pb.className="playbtn"; pb.setAttribute("aria-label","Play "+s.t); pb.innerHTML=PLAY_SVG;
+  pb.addEventListener("click",e=>{e.stopPropagation();playVideo(box,s.src,poster);});
+  box.appendChild(pb); sec.appendChild(box);
+  const lbl=document.createElement("div"); lbl.className="seclabel"; lbl.innerHTML=`<span>${s.t}</span>`; sec.appendChild(lbl);
+  main.appendChild(sec); contentSecs.push({i:18+k,el:sec});
+});
+
 function playVideo(box,src,poster){
   if(box.querySelector("video")) return;
   const v=document.createElement("video"); v.src=vidSrc(src); v.controls=true; v.autoplay=true; v.playsInline=true; v.preload="none";
