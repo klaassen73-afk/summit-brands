@@ -1,0 +1,6 @@
+videos/
+posterimages/
+/SB_logo.svg
+.vercel/
+.DS_Store
+*.key
