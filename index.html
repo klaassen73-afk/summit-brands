@@ -135,9 +135,6 @@ const PLAY_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" 
 
 const nav = document.getElementById("nav");
 NAV.forEach(n=>{ const a=document.createElement("a"); a.href="#"; a.textContent=n.label; a.dataset.i=n.i; a.addEventListener("click",e=>{e.preventDefault(); n.intro?scrollToIntroPortfolio():scrollToIndex(n.i);}); nav.appendChild(a); });
-const fsLink=document.createElement("a"); fsLink.className="factsheet"; fsLink.href="assets/Summit-Brands-Fact-Sheet.pdf"; fsLink.target="_blank"; fsLink.rel="noopener"; fsLink.setAttribute("download","Summit-Brands-Fact-Sheet.pdf");
-fsLink.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 21h14"/></svg>Full Fact Sheet';
-nav.appendChild(fsLink);
 
 const main = document.getElementById("main");
 
