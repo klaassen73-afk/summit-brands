@@ -1,6 +1,7 @@
-videos/
-posterimages/
+/videos/
+/posterimages/
 /SB_logo.svg
+/new_summitbrands_logo.svg
 .vercel/
 .DS_Store
 *.key
